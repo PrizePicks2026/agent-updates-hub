@@ -4,8 +4,8 @@ var $=function(i){return document.getElementById(i)};
 function esc(x){var d=document.createElement('div');d.textContent=x;return d.innerHTML}
 function days(p){return Math.floor((new Date()-new Date(p.d+'T00:00:00'))/864e5)}
 function fmt(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
-function bold(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
-function clean(t){return esc(t.split('**').join(''))}
+function bold(t){return esc(t).replace(/\*\*\*([^\s*](?:[^*]*[^\s*])?)\*\*\*/g,'<strong><em>$1</em></strong>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^\s*](?:[^*]*[^\s*])?)\*/g,'<em>$1</em>')}
+function clean(t){return esc(t.replace(/\*/g,''))}
 function wdiff(a,b){var x=a.split(/\s+/).filter(Boolean),y=b.split(/\s+/).filter(Boolean),m=x.length,n=y.length,L=[],i,j;for(i=0;i<=m;i++){L.push(new Array(n+1).fill(0))}for(i=m-1;i>=0;i--)for(j=n-1;j>=0;j--)L[i][j]=x[i]==y[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);var o='',w='';i=0;j=0;while(i<m&&j<n){if(x[i]==y[j]){o+=clean(x[i])+' ';w+=clean(y[j])+' ';i++;j++}else if(L[i+1][j]>=L[i][j+1]){o+='<del>'+clean(x[i])+'</del> ';i++}else{w+='<ins>'+clean(y[j])+'</ins> ';j++}}while(i<m){o+='<del>'+clean(x[i++])+'</del> '}while(j<n){w+='<ins>'+clean(y[j++])+'</ins> '}return [o,w]}
 function gal(p){return p.img&&p.img.length?'<div class="gal">'+p.img.map(function(s){return '<img class="pi" src="'+s+'" alt="Update photo">'}).join('')+'</div>':''}
 function label(p){return days(p)<=7?p.l:'ACTIVE'}
